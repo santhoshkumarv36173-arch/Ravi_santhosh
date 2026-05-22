@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Decrypt Console</title>
+  
+  <!-- SEO & Styling Info -->
+  <meta name="description" content="Secure digital space. Access requires authorization credentials.">
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome Icons for player controls and form icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Particle background layer -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ==========================================================================
+       1. MAIN LOGIN SCREEN (Futuristic Hacker UI)
+       ========================================================================== -->
+  <main id="login-page" class="page">
+    <div class="login-glow"></div>
+    
+    <div class="login-container" id="login-box">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="terminal-title">AUTH_SECURE_v2.8</div>
+      </div>
+      
+      <h2 class="login-title">ENTER DECRYPT KEY</h2>
+      
+      <!-- Username Input -->
+      <div class="input-group">
+        <label for="username">ACCESS ID</label>
+        <div class="input-wrapper">
+          <input type="text" id="username" class="cyber-input" placeholder="Enter Access ID..." autocomplete="off">
+          <i class="fa-solid fa-user-secret input-icon"></i>
+        </div>
+      </div>
+      
+      <!-- Password Input -->
+      <div class="input-group">
+        <label for="password">SECURITY CODE</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" class="cyber-input" placeholder="••••••••" autocomplete="off">
+          <i class="fa-solid fa-key input-icon"></i>
+        </div>
+      </div>
+      
+      <!-- Error Message Area -->
+      <div id="error-msg" class="error-msg"></div>
+      
+      <!-- Login Trigger Button -->
+      <button type="button" id="login-btn" class="cyber-button">INITIALIZE DECRYPT</button>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       2. BIRTHDAY SURPRISE PAGE (Emotional Cinematic Experience)
+       ========================================================================== -->
+  <div id="surprise-page" class="page hidden">
+    <div class="cinematic-vignette"></div>
+
+    <!-- Music Visualizer Header Bar -->
+    <header class="music-player-bar">
+      <div class="music-info">
+        <div class="music-icon-glow">
+          <i class="fa-solid fa-compact-disc"></i>
+        </div>
+        <div class="music-title-wrap">
+          <span class="music-title-label">Now Playing</span>
+          <span id="track-name" class="music-track-name">Loading...</span>
+        </div>
+      </div>
+      
+      <div class="music-controls">
+        <button id="prev-btn" class="btn-player" style="display: none;"><i class="fa-solid fa-backward-step"></i></button>
+        <button id="play-pause-btn" class="btn-player btn-play-pause"><i class="fa-solid fa-play"></i></button>
+        <button id="next-btn" class="btn-player"><i class="fa-solid fa-forward-step"></i></button>
+        
+        <div class="volume-container">
+          <i class="fa-solid fa-volume-low" style="color: var(--text-secondary); font-size: 0.8rem;"></i>
+          <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.1" value="0.5">
+          <i class="fa-solid fa-volume-high" style="color: var(--text-secondary); font-size: 0.8rem;"></i>
+        </div>
+
+        <!-- EQ Visualizer Animations -->
+        <div id="visualizer" class="visualizer paused">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cinematic Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-glow-back"></div>
+      <h1 class="main-birthday-title">Happy Birthday<br>Ravi Varma S 🎉</h1>
+      <p class="subtitle">A true friend. A true brother. A true legend.</p>
+      
+      <a href="#gallery" class="scroll-indicator">
+        <span class="scroll-label">Begin Story</span>
+        <div class="mouse-icon"></div>
+      </a>
+    </section>
+
+    <!-- Friendship Photo Gallery -->
+    <section class="cinematic-section" id="gallery">
+      <div class="section-title-wrap">
+        <span class="section-label">Moments Saved</span>
+        <h2 class="section-title">A Bond Like No Other</h2>
+      </div>
+      
+      <div class="gallery-container">
+        <div class="gallery-frame-wrap">
+          <div class="gallery-image-box">
+            <!-- Hugging image generated dynamically -->
+            <img src="santhosh.jpeg" alt="Two friends hugging, premium cinematic style">
+            <div class="gallery-overlay-vignette"></div>
+            <div class="gallery-caption">Brothers by heart are forever...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quotes Grid -->
+    <section class="cinematic-section" id="quotes">
+      <div class="section-title-wrap">
+        <span class="section-label">Words of Truth</span>
+        <h2 class="section-title">Friendship Philosophy</h2>
+      </div>
+      
+      <div class="quotes-grid">
+        <!-- Quote 1 -->
+        <div class="quote-card">
+          <p class="quote-text">“Good friends are rare. Brothers by heart are forever.”</p>
+          <span class="quote-author">Ravi & Santhosh</span>
+        </div>
+        <!-- Quote 2 -->
+        <div class="quote-card">
+          <p class="quote-text">“Real friendship never fades.”</p>
+          <span class="quote-author">True Bond</span>
+        </div>
+        <!-- Quote 3 -->
+        <div class="quote-card">
+          <p class="quote-text">“A best friend is one soul in two bodies.”</p>
+          <span class="quote-author">Aristotle</span>
+        </div>
+        <!-- Quote 4 -->
+        <div class="quote-card">
+          <p class="quote-text">“Memories with true friends become treasures forever.”</p>
+          <span class="quote-author">Golden Moments</span>
+        </div>
+        <!-- Quote 5 -->
+        <div class="quote-card">
+          <p class="quote-text">“Distance never matters in real friendship.”</p>
+          <span class="quote-author">Unbreakable Thread</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Emotional Messages -->
+    <section class="cinematic-section" id="story">
+      <div class="section-title-wrap">
+        <span class="section-label">Heart to Heart</span>
+        <h2 class="section-title">My Message To You</h2>
+      </div>
+      
+      <div class="story-wrapper">
+        <div class="story-block">
+          <span class="story-title">From the Heart</span>
+          <p class="story-message">
+            You are not just my best friend,
+            you are my brother <span class="heart-pulsing">❤️</span>
+            Thank you for every memory,
+            every laugh,
+            and every moment.
+            Happy Birthday Ravi Varma S 🎂✨
+          </p>
+        </div>
+        
+        <div class="story-block">
+          <span class="story-title">Our Journey</span>
+          <p class="story-message">
+            You have been my friend from 10th standard until now <span class="heart-pulsing">❤️</span>
+            No matter where life takes us, stay happy, stay successful, and take care of yourself.
+            Please never forget me da macha 🤍
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glowing Signature Section (Movie ending style) -->
+    <section class="signature-section" id="credits">
+      <div class="signature-glow-box">
+        <span class="signature-title">Presented With Pride</span>
+        <h2 class="signature-name">Wishes By Santhosh Kumar ❤️</h2>
+        <span class="signature-credits">CREDITS • MUSIC • MEMORIES • BROTHERHOOD</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p class="footer-text">Made with friendship, memories, and emotions ❤️</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
